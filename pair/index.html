@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boborak TV — TV'ye giriş</title>
+    <meta name="robots" content="noindex, nofollow">
+    <!-- Eşleştirme jetonu taşıyan sayfa: adres hiçbir yere referans olarak sızmasın -->
+    <meta name="referrer" content="no-referrer">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.doruklu.com/style.css">
+    <link rel="stylesheet" href="../style.css?v=1">
+</head>
+<body>
+    <div id="loading-spinner" class="loading-overlay"><div class="spinner"></div></div>
+    <div id="alert-box" class="alert"></div>
+
+    <main id="app-screen" class="bbk-sayfa" style="display:none;">
+        <div id="pair-icerik"></div>
+    </main>
+
+    <script type="module">
+        import { sayfayiBaslat } from '../js/auth.js?v=1';
+        import { eslestirmeyiKur } from '../js/pair.js?v=1';
+
+        // girisSart:false — QR'ı okuyan telefonda henüz oturum yok, olması da gerekmiyor.
+        // Google girişini Edge Function başlatıyor; bu sayfa yalnızca karşılama.
+        sayfayiBaslat({
+            baslik: 'TV Girişi',
+            girisSart: false,
+            hazir: async () => eslestirmeyiKur()
+        });
+    </script>
+</body>
+</html>

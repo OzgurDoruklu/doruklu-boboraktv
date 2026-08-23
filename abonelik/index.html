@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boborak TV — Abonelik</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.doruklu.com/style.css">
+    <link rel="stylesheet" href="../style.css?v=1">
+</head>
+<body>
+    <div id="loading-spinner" class="loading-overlay"><div class="spinner"></div></div>
+    <div id="alert-box" class="alert"></div>
+
+    <div id="auth-screen">
+        <h1>Boborak TV</h1>
+        <p>Abonelik durumunu görmek için Google hesabınla giriş yap.</p>
+        <button id="google-btn" class="primary-btn">Google ile giriş yap</button>
+    </div>
+
+    <main id="app-screen" class="bbk-sayfa" style="display:none;">
+        <h1>Abonelik</h1>
+        <p class="bbk-aciklama">
+            Abonelik durumun hesabına bağlıdır; aynı Google hesabıyla giriş yaptığın
+            her TV'de geçerlidir.
+        </p>
+        <div id="abonelik-icerik"></div>
+    </main>
+
+    <script type="module">
+        import { sayfayiBaslat } from '../js/auth.js?v=1';
+        import { abonelikDurumunuYukle } from '../js/abonelik.js?v=1';
+
+        sayfayiBaslat({
+            baslik: 'Abonelik',
+            hazir: async () => abonelikDurumunuYukle()
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boborak TV — Playlist'lerim</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.doruklu.com/style.css">
+    <link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+    <div id="loading-spinner" class="loading-overlay"><div class="spinner"></div></div>
+    <div id="alert-box" class="alert"></div>
+
+    <div id="auth-screen">
+        <h1>Boborak TV</h1>
+        <p>Playlist'lerini yönetmek için Google hesabınla giriş yap.
+           TV uygulamasında kullandığın hesabın aynısı olmalı.</p>
+        <button id="google-btn" class="primary-btn">Google ile giriş yap</button>
+    </div>
+
+    <main id="app-screen" class="bbk-sayfa" style="display:none;">
+        <h1>Playlist'lerim</h1>
+        <p class="bbk-aciklama">
+            Buradan eklediğin playlist'ler TV uygulamasında bir sonraki açılışta görünür.
+            M3U adresin abonelik bilgilerini taşıdığı için varsayılan olarak maskeli gösteriliyor.
+        </p>
+
+        <div id="playlist-listesi"></div>
+
+        <form id="playlist-formu" class="bbk-form">
+            <h2 id="form-baslik">Yeni playlist ekle</h2>
+            <input type="hidden" id="f-id">
+
+            <label for="f-ad">Ad</label>
+            <input type="text" id="f-ad" placeholder="Örn. Ana liste" autocomplete="off" maxlength="80">
+
+            <label for="f-url">M3U adresi</label>
+            <input type="url" id="f-url" placeholder="http://..." autocomplete="off" required
+                   spellcheck="false" autocapitalize="off">
+
+            <label for="f-epg">EPG adresi <span style="opacity:.6">(isteğe bağlı)</span></label>
+            <input type="url" id="f-epg" placeholder="http://... (XMLTV)" autocomplete="off"
+                   spellcheck="false" autocapitalize="off">
+
+            <div class="bbk-form-butonlar">
+                <button type="submit" class="primary-btn">Kaydet</button>
+                <button type="button" id="f-iptal" class="bbk-link-btn" style="display:none;">İptal</button>
+            </div>
+        </form>
+    </main>
+
+    <script type="module">
+        import { sayfayiBaslat } from './js/auth.js?v=1';
+        import { playlistleriYukle, formuGonder, formuTemizle } from './js/playlists.js?v=1';
+
+        sayfayiBaslat({
+            baslik: 'Playlist',
+            hazir: async () => {
+                document.getElementById('playlist-formu').addEventListener('submit', formuGonder);
+                document.getElementById('f-iptal').addEventListener('click', formuTemizle);
+                await playlistleriYukle();
+            }
+        });
+    </script>
+</body>
+</html>
